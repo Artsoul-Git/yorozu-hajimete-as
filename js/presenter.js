@@ -18,6 +18,28 @@
   var stgNext     = document.getElementById('p-stage-next');
   var notesBox    = document.getElementById('p-notes-box');
   var notesText   = document.getElementById('p-notes-text');
+  var notesHl     = document.getElementById('p-notes-hl');
+  var notesLegend = document.getElementById('p-notes-legend');
+  var notesNewList = [];
+
+  /* 規約改定などで新しく加わったトーク（data-notes-new）を薄い黄色で示す */
+  function escHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function renderNotesHl() {
+    if (!notesHl || !notesText) return;
+    var html = escHtml(notesText.value);
+    notesNewList.forEach(function (p) {
+      if (!p) return;
+      var e = escHtml(p);
+      html = html.split(e).join('<mark>' + e + '</mark>');
+    });
+    notesHl.innerHTML = html + '\n';
+    notesHl.scrollTop = notesText.scrollTop;
+    if (notesLegend) notesLegend.hidden = notesNewList.length === 0;
+  }
+  if (notesText) {
+    notesText.addEventListener('scroll', function () { if (notesHl) notesHl.scrollTop = notesText.scrollTop; });
+    notesText.addEventListener('input', renderNotesHl);
+  }
   var saveBtn     = document.getElementById('p-save-btn');
   var saveIndicator = document.getElementById('p-save-indicator');
   var timerEl     = document.getElementById('p-timer');
@@ -186,6 +208,8 @@
     var defaultNotes = slide ? (slide.dataset.notes || '') : '';
     var notes = notesOverrides[current] !== undefined ? notesOverrides[current] : defaultNotes;
     if (notesText) notesText.value = notes;
+    notesNewList = slide && slide.dataset.notesNew ? slide.dataset.notesNew.split('\n') : [];
+    renderNotesHl();
     if (currentNum) currentNum.textContent = current + 1;
     if (prevBtn) prevBtn.disabled = current === 0;
     if (nextBtn) nextBtn.disabled = current === totalSlides - 1;
@@ -245,6 +269,7 @@
   function applyNotesFontSize(size) {
     notesFontSize = Math.max(9, Math.min(28, size));
     if (notesText)   notesText.style.fontSize = notesFontSize + 'px';
+    if (notesHl)     notesHl.style.fontSize   = notesFontSize + 'px';
     if (fontsizeVal) fontsizeVal.textContent   = notesFontSize;
     try { localStorage.setItem(FONT_KEY, notesFontSize); } catch (e) {}
   }

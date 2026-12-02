@@ -130,7 +130,7 @@
 
       <div class="p-notes-box" id="p-notes-box">
         <div class="p-notes-header">
-          <span class="p-notes-label">Talk Script</span>
+          <span class="p-notes-label">Talk Script</span><span class="p-notes-legend" id="p-notes-legend" hidden><i></i>黄色＝規約改定で加わった内容</span>
           <div class="p-notes-header-right">
             <span class="p-save-indicator" id="p-save-indicator"></span>
             <div class="p-fontsize-ctrl">
@@ -141,7 +141,10 @@
             <button class="p-save-btn" id="p-save-btn" title="保存 (Ctrl+S)">保存</button>
           </div>
         </div>
-        <textarea class="p-notes-text" id="p-notes-text" placeholder="トークスクリプトを入力…"></textarea>
+        <div class="p-notes-wrap">
+          <div class="p-notes-hl" id="p-notes-hl" aria-hidden="true"></div>
+          <textarea class="p-notes-text" id="p-notes-text" placeholder="トークスクリプトを入力…"></textarea>
+        </div>
       </div>
 
       <div class="p-info-row">
