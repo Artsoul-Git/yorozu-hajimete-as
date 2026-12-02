@@ -52,15 +52,8 @@
 
       gate.style.display = 'flex';
 
-      var correct = localStorage.getItem(PWD_KEY);
-      if (!correct) {
-        input.disabled = true;
-        submit.disabled = true;
-        errEl.style.color = '#e0a020';
-        errEl.textContent = 'パスワード未設定です。先に admin.html で設定してください。';
-        setTimeout(function () { input.focus(); }, 50);
-        return;
-      }
+      var DEFAULT_PWD = '123'; // 初期パスワード（admin.html で変更できる）
+      var correct = localStorage.getItem(PWD_KEY) || DEFAULT_PWD;
 
       function tryAuth() {
         var entered = input.value;

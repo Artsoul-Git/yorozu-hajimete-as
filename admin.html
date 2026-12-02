@@ -160,7 +160,7 @@
     <div class="card-title">プレゼンターパスワード</div>
     <div class="pwd-current" id="pwd-current-label"></div>
     <div id="pwd-warning" style="display:none;background:#2a1a00;border:1px solid #6b3d00;border-radius:6px;padding:10px 14px;font-size:12px;color:#f0a030;margin-bottom:12px;">
-      ⚠ パスワードが未設定です。このままでは presenter.html に入れません。<br>初期パスワードは <strong>manual.html</strong>（ローカル保管用ファイル）を確認してください。
+      ⚠ 初期パスワード（<strong>123</strong>）のままです。必要に応じて下で変更してください。
     </div>
     <div class="form-row">
       <input type="password" class="form-input" id="new-pwd-input" placeholder="パスワードを入力して設定">
@@ -169,7 +169,7 @@
     <div class="pwd-hint">
       ※ パスワードはこのブラウザのローカルストレージに保存されます。<br>
       presenter.html と同じデバイス・ブラウザで使ってください。<br>
-      初期パスワードは <strong>manual.html</strong>（GitHubには非公開）に記載しています。
+      未設定のときは初期パスワード <strong>123</strong> で入れます。
     </div>
   </div>
 
@@ -211,7 +211,7 @@
         el.style.color       = 'rgba(255,255,255,.45)';
         warnEl.style.display = 'none';
       } else {
-        el.textContent       = '現在: 未設定';
+        el.textContent       = '現在: 初期パスワード（123）';
         el.style.color       = '#f0a030';
         warnEl.style.display = 'block';
       }
