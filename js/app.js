@@ -195,7 +195,16 @@
   function updateScriptPanel() {
     var slide = getSlide(current);
     var notes = slide ? (slide.dataset.notes || '') : '';
-    if (scriptText) scriptText.textContent = notes;
+    if (scriptText) {
+      scriptText.textContent = notes;
+      var news = slide && slide.dataset.notesNew ? slide.dataset.notesNew.split('\n') : [];
+      if (news.length) {
+        var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+        var html = esc(notes);
+        news.forEach(function (p) { if (p) html = html.split(esc(p)).join('<mark class="note-new">' + esc(p) + '</mark>'); });
+        scriptText.innerHTML = html;
+      }
+    }
   }
 
   function openScriptPanel() {

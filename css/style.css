@@ -1393,3 +1393,6 @@ body.edit-mode .slide.active:focus-within {
     overflow: hidden;
   }
 }
+
+/* 規約改定などで新しく加わったトーク */
+.script-text mark.note-new { background: rgba(255, 226, 110, .45); color: inherit; border-radius: 3px; padding: 0 2px; }
